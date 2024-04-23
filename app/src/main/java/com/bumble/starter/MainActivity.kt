@@ -16,9 +16,9 @@ class MainActivity : NodeActivity() {
             AppyxStarterKitTheme {
                 NodeHost(
                     lifecycle = AndroidLifecycle(LocalLifecycleOwner.current.lifecycle),
-                    integrationPoint = appyxV2IntegrationPoint,
+                    integrationPoint = appyxIntegrationPoint,
                 ) {
-                    RootNode(buildContext = it)
+                    RootNode(nodeContext = it)
                 }
             }
         }

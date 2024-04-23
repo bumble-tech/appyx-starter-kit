@@ -13,45 +13,44 @@ import com.bumble.appyx.components.backstack.activeElement
 import com.bumble.appyx.components.backstack.operation.pop
 import com.bumble.appyx.components.backstack.operation.push
 import com.bumble.appyx.components.backstack.ui.parallax.BackStackParallax
-import com.bumble.appyx.navigation.composable.AppyxComponent
-import com.bumble.appyx.navigation.modality.BuildContext
+import com.bumble.appyx.navigation.composable.AppyxNavigationContainer
+import com.bumble.appyx.navigation.modality.NodeContext
 import com.bumble.appyx.navigation.node.Node
-import com.bumble.appyx.navigation.node.ParentNode
 import com.bumble.starter.child.ChildNode1
 import com.bumble.starter.child.ChildNode2
-import com.bumble.starter.root.RootNode.InteractionTarget
-import com.bumble.starter.root.RootNode.InteractionTarget.Child1
-import com.bumble.starter.root.RootNode.InteractionTarget.Child2
+import com.bumble.starter.root.RootNode.NavTarget
+import com.bumble.starter.root.RootNode.NavTarget.Child1
+import com.bumble.starter.root.RootNode.NavTarget.Child2
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
 
 class RootNode(
-    buildContext: BuildContext,
-    private val backStack: BackStack<InteractionTarget> = BackStack(
+    nodeContext: NodeContext,
+    private val backStack: BackStack<NavTarget> = BackStack(
         model = BackStackModel(
             initialTargets = listOf(Child1),
-            savedStateMap = buildContext.savedStateMap
+            savedStateMap = nodeContext.savedStateMap
         ),
         visualisation = { BackStackParallax(it) }
     )
-) : ParentNode<InteractionTarget>(
-    buildContext = buildContext,
+) : Node<NavTarget>(
+    nodeContext = nodeContext,
     appyxComponent = backStack
 ) {
 
-    sealed class InteractionTarget : Parcelable {
+    sealed class NavTarget : Parcelable {
         @Parcelize
-        data object Child1 : InteractionTarget()
+        data object Child1 : NavTarget()
 
         @Parcelize
-        data object Child2 : InteractionTarget()
+        data object Child2 : NavTarget()
     }
 
-    override fun resolve(interactionTarget: InteractionTarget, buildContext: BuildContext): Node =
-        when (interactionTarget) {
-            is Child1 -> ChildNode1(buildContext)
-            is Child2 -> ChildNode2(buildContext, ::swapChildren)
+    override fun buildChildNode(navTarget: NavTarget, nodeContext: NodeContext): Node<*> =
+        when (navTarget) {
+            is Child1 -> ChildNode1(nodeContext)
+            is Child2 -> ChildNode2(nodeContext, ::swapChildren)
         }
 
     init {
@@ -76,13 +75,13 @@ class RootNode(
     }
 
     @Composable
-    override fun View(modifier: Modifier) {
+    override fun Content(modifier: Modifier) {
         Column(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.fillMaxSize()
         ) {
-            AppyxComponent(
+            AppyxNavigationContainer(
                 appyxComponent = backStack,
                 modifier = Modifier.fillMaxSize()
             )
