@@ -12,18 +12,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.bumble.appyx.navigation.modality.BuildContext
-import com.bumble.appyx.navigation.node.Node
+import com.bumble.appyx.navigation.modality.NodeContext
+import com.bumble.appyx.navigation.node.LeafNode
 import com.bumble.starter.ui.theme.md_deep_purple_50
 import com.bumble.starter.ui.theme.md_grey_500
 
 class ChildNode2(
-    buildContext: BuildContext,
+    nodeContext: NodeContext,
     private val callback: () -> Unit
-) : Node(buildContext) {
+) : LeafNode(nodeContext) {
 
     @Composable
-    override fun View(modifier: Modifier) {
+    override fun Content(modifier: Modifier) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
