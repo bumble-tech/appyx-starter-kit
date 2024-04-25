@@ -1,7 +1,8 @@
 plugins {
-    kotlin("android") version libs.versions.kotlin.get() apply false
-    kotlin("multiplatform") version libs.versions.kotlin.get() apply false
-    id("com.android.application") version libs.versions.agp.get() apply false
-    id("org.jetbrains.compose") version libs.versions.compose.plugin.get() apply false
-    id("com.google.devtools.ksp") version libs.versions.ksp.get() apply false
+    // this is necessary to avoid the plugins to be loaded multiple times
+    // in each subproject's classloader
+    alias(libs.plugins.androidApplication) apply false
+    alias(libs.plugins.androidLibrary) apply false
+    alias(libs.plugins.jetbrainsCompose) apply false
+    alias(libs.plugins.kotlinMultiplatform) apply false
 }
